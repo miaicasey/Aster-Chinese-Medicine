@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+interface Props { groups: Record<string, string[]>; }
+const { groups } = Astro.props;
+const icons: Record<string, string> = { Respiratory: 'wind', 'Women’s Health': 'heart', 'Pain Management': 'leaf', 'Digestive Disorder': 'sun', 'Emotional Issues': 'sparkle', Others: 'shield' };
+---
+<div class="conditions">
+  {Object.entries(groups).map(([name, items]) => (
+    <div class="group reveal">
+      <div class="head"><span class="ico"><Icon name={icons[name] ?? 'leaf'} size={22} /></span><h3>{name}</h3></div>
+      <ul>{items.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  ))}
+</div>
+<style>
+  .conditions { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .group { background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line); padding: 1.5rem 1.5rem 1.2rem; }
+  .head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+  .head h3 { margin: 0; font-size: 1.3rem; }
+  .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--clay-50); color: var(--clay-700); flex: none; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+  li { font-size: .9rem; line-height: 1.35; padding: .4rem .75rem; border-radius: 999px; background: var(--mist); color: var(--sage-900); }
+</style>

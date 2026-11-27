@@ -1,0 +1,142 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FAQ from '../components/FAQ.astro';
+import HerbalBand from '../components/HerbalBand.astro';
+import PricingTable from '../components/PricingTable.astro';
+import CTABanner from '../components/CTABanner.astro';
+import TherapyCards from '../components/TherapyCards.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { pageImages, kindImages, therapies, treatments, clinics, BOOKING_URL, PHONE, PHONE_TEL, EMAIL } from '../data/site';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const slug = entry.id;
+const image = pageImages[slug] ?? kindImages[d.kind];
+const isPost = d.kind === 'post';
+const isZh = slug === '中文';
+
+const kindLabel: Record<string, string> = { therapy: 'Our Therapies', treatment: 'Treatments', area: 'Areas We Serve', post: 'Blog', page: '' };
+const crumbs = isPost ? [{ label: 'Blog', href: '/blog/' }, { label: d.heading }] : [{ label: d.heading }];
+
+const posts = isPost
+  ? (await getCollection('pages', (p) => p.data.kind === 'post' && p.id !== slug))
+      .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
+      .slice(0, 3)
+  : [];
+const fmt = (dt?: Date) => dt?.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={d.title} description={d.description} lang={isZh ? 'zh-Hans' : 'en-AU'}>
+  <PageHero heading={d.heading} eyebrow={isZh ? '岐正堂中医诊所' : kindLabel[d.kind] || undefined} image={image} crumbs={crumbs}>
+    {isPost && d.date && <p class="meta"><Icon name="calendar" size={16} /> {fmt(d.date)} · Aster Chinese Medicine</p>}
+    {!isPost && (
+      <div class="btn-row">
+        <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener"><Icon name="calendar" size={18} /> {isZh ? '在线预约 Book online' : 'Book online'}</a>
+        <a class="btn btn--ghost" href={PHONE_TEL}><Icon name="phone" size={18} /> {PHONE}</a>
+      </div>
+    )}
+  </PageHero>
+
+  <section class="section article">
+    <div class:list={['wrap', 'layout', { 'layout--post': isPost }]}>
+      <article class="prose" lang={isZh ? 'zh-Hans' : undefined}>
+        <Content />
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card book">
+          <h3>{isZh ? '预约就诊' : 'Book a visit'}</h3>
+          <p>{isZh ? '欢迎致电或在线预约。' : 'We’d love to hear about your health goals. Appointments are available in South Yarra and Whittlesea.'}</p>
+          <a class="btn btn--clay" href={BOOKING_URL} target="_blank" rel="noopener"><Icon name="calendar" size={17} /> Book online</a>
+          <ul>
+            <li><Icon name="phone" size={17} /><a href={PHONE_TEL}>{PHONE}</a></li>
+            <li><Icon name="mail" size={17} /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            {clinics.map((c) => <li><Icon name="pin" size={17} /><span><strong>{c.name}</strong><br />{c.address}</span></li>)}
+          </ul>
+        </div>
+        {(d.kind === 'therapy' || d.kind === 'area' || d.kind === 'page') && (
+          <nav class="side-card" aria-label="Therapies">
+            <h4>Therapies</h4>
+            <ul class="side-links">{therapies.map((t) => <li><a href={`/${t.slug}/`} aria-current={t.slug === slug ? 'page' : undefined}>{t.name}</a></li>)}</ul>
+          </nav>
+        )}
+        {(d.kind === 'treatment' || d.kind === 'area') && (
+          <nav class="side-card" aria-label="Treatments">
+            <h4>Treatments</h4>
+            <ul class="side-links">{treatments.map((t) => <li><a href={`/${t.slug}/`} aria-current={t.slug === slug ? 'page' : undefined}>{t.name}</a></li>)}</ul>
+          </nav>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {d.faqs && d.faqs.length > 0 && <FAQ items={d.faqs} />}
+
+  {isPost && posts.length > 0 && (
+    <section class="section section--mist">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Keep reading</span><h2>More from our blog</h2></div>
+        <div class="grid grid--3">
+          {posts.map((p) => (
+            <a class="post-card card" href={`/${p.id}/`}>
+              <div class="pc-img"><Photo name={pageImages[p.id] ?? 'tea'} alt="" width={600} /></div>
+              <div class="pc-body"><small>{fmt(p.data.date)}</small><h3>{p.data.heading}</h3></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {d.herbalBand && <HerbalBand />}
+
+  {d.kind === 'therapy' && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Explore</span><h2>Other therapies we offer</h2></div>
+        <TherapyCards exclude={slug} />
+      </div>
+    </section>
+  )}
+
+  {d.pricing && <PricingTable />}
+  <CTABanner />
+</Base>
+
+<style>
+  .meta { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink-soft); font-size: .95rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .layout--post { grid-template-columns: minmax(0, 1fr) 300px; }
+  .sidebar { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: 1.2rem; }
+  .side-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .side-card.book { background: var(--sage-700); color: #e8efe6; border: 0; }
+  .side-card.book h3 { color: #fff; margin-bottom: .4rem; }
+  .side-card.book p { font-size: .95rem; }
+  .side-card.book a:not(.btn) { color: #fff; }
+  .side-card ul { list-style: none; margin: 1.2rem 0 0; padding: 0; font-size: .92rem; }
+  .side-card.book li { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .65rem; line-height: 1.5; }
+  .side-card.book li :global(svg) { flex: none; margin-top: .2rem; color: var(--sage-200); }
+  .side-card h4 { font-family: var(--font-body); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--clay-700); margin-bottom: .2rem; }
+  .side-links { margin-top: .6rem !important; }
+  .side-links a { display: block; padding: .5rem .7rem; margin-inline: -.7rem; border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .side-links a:hover, .side-links a[aria-current] { background: var(--mist); color: var(--sage-700); }
+  .post-card { text-decoration: none; color: inherit; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+  .post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); color: inherit; }
+  .pc-img { aspect-ratio: 16/10; overflow: hidden; }
+  .pc-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pc-body { padding: 1.2rem 1.3rem 1.4rem; }
+  .pc-body small { color: var(--ink-soft); }
+  .pc-body h3 { font-size: 1.2rem; margin: .3rem 0 0; }
+  @media (max-width: 960px) {
+    .layout, .layout--post { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+  }
+</style>

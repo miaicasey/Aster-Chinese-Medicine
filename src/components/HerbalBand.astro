@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+---
+<section class="herbal-band">
+  <Photo name="herbal" alt="" width={1400} class="bg" sizes="100vw" />
+  <div class="wrap inner reveal">
+    <p class="small">Natural Healing Through</p>
+    <h2>Chinese Herbal Medicine</h2>
+    <a href="/contact-us/" class="btn btn--light">Contact Us <Icon name="arrow" size={18} /></a>
+  </div>
+</section>
+<style>
+  .herbal-band { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(4rem, 10vw, 7rem); color: #fff; text-align: center; }
+  .herbal-band :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .herbal-band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, rgba(47,69,53,.88), rgba(79,107,85,.7) 55%, rgba(165,101,74,.55)); }
+  .small { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; margin-bottom: .2rem; color: #f3e6db; }
+  h2 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 400; margin-bottom: 1.6rem; }
+</style>

@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { clinics, EMAIL, FACEBOOK, BOOKING_URL, PHONE_TEL } from '../data/site';
+
+interface Props { title: string; description?: string; lang?: string; }
+const { title, description = '', lang = 'en-AU' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': clinics.map((c, i) => ({
+    '@type': 'MedicalClinic',
+    '@id': `${Astro.site}#clinic-${i}`,
+    name: `Aster Chinese Medicine — ${c.name}`,
+    url: Astro.site?.toString(),
+    telephone: c.phone,
+    email: EMAIL,
+    address: { '@type': 'PostalAddress', streetAddress: c.address.split(',')[0], addressLocality: c.name, addressRegion: 'VIC', addressCountry: 'AU' },
+    medicalSpecialty: 'Traditional Chinese Medicine',
+    sameAs: [FACEBOOK],
+  })),
+};
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#2f4535" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Aster Chinese Medicine" />
+    <meta property="og:locale" content="en_AU" />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="quick-actions" aria-label="Quick contact">
+      <a href={PHONE_TEL} aria-label="Call us"><Icon name="phone" size={20} /></a>
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class="book" aria-label="Book online"><Icon name="calendar" size={20} /><span>Book</span></a>
+    </div>
+
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+    <style>
+      .quick-actions { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: none; gap: .5rem; }
+      .quick-actions a {
+        display: inline-flex; align-items: center; justify-content: center; gap: .4rem; height: 50px; min-width: 50px; padding: 0 1rem;
+        border-radius: 999px; background: var(--paper); color: var(--sage-900); box-shadow: var(--shadow); text-decoration: none; font-weight: 700;
+      }
+      .quick-actions a.book { background: var(--sage-700); color: #fff; }
+      @media (max-width: 720px) { .quick-actions { display: flex; } }
+    </style>
+  </body>
+</html>

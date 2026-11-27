@@ -1,0 +1,13 @@
+---
+/** Decorative aster (star-shaped flower) motif — the clinic's namesake. */
+interface Props { size?: number; class?: string; color?: string; }
+const { size = 64, class: cls, color = 'currentColor' } = Astro.props;
+const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+<svg class={cls} width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true">
+  <g fill={color}>
+    {petals.map((a) => <ellipse cx="0" cy="-27" rx="6.5" ry="20" transform={`rotate(${a})`} opacity="0.85" />)}
+  </g>
+  <circle r="10" fill={color} />
+  <circle r="5" fill="#fff" opacity="0.55" />
+</svg>

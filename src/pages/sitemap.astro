@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { therapies, treatments, areas } from '../data/site';
+const posts = await getCollection('pages', (p) => p.data.kind === 'post');
+const groups: [string, [string, string][]][] = [
+  ['Pages', [['Home', '/'], ['About Us', '/about-us/'], ['Treatment', '/treatment/'], ['Fees', '/fees/'], ['Contact Us', '/contact-us/'], ['Blog', '/blog/'], ['中文', '/中文/']]],
+  ['Therapies', therapies.map((t) => [t.name, `/${t.slug}/`])],
+  ['Treatments', treatments.filter((t) => !['treatment', 'fees'].includes(t.slug)).map((t) => [t.name, `/${t.slug}/`])],
+  ['Areas We Serve', areas as [string, string][]],
+  ['Blog Posts', posts.map((p) => [p.data.heading, `/${p.id}/`])],
+];
+---
+<Base title="Sitemap - Aster Chinese Medicine" description="All pages on the Aster Chinese Medicine website.">
+  <PageHero heading="Sitemap" crumbs={[{ label: 'Sitemap' }]} />
+  <section class="section">
+    <div class="wrap grid grid--3">
+      {groups.map(([title, links]) => (
+        <div class="card box">
+          <h2>{title}</h2>
+          <ul>{links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .box { padding: 1.6rem; }
+  h2 { font-size: 1.4rem; }
+  ul { margin: 0; padding-left: 1.1rem; }
+  li { margin-bottom: .4rem; }
+</style>

@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt: string; width?: number; class?: string; loading?: 'eager' | 'lazy'; sizes?: string; }
+const { name, alt, width = 900, class: cls, loading = 'lazy', sizes } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const img = images[`../assets/photos/${name}.jpg`]?.default;
+if (!img) throw new Error(`Unknown photo: ${name}`);
+---
+<Image src={img} alt={alt} width={width} class={cls} loading={loading} sizes={sizes} format="webp" quality={72} />

@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import AsterMark from '../components/AsterMark.astro';
+import TherapyCards from '../components/TherapyCards.astro';
+import Conditions from '../components/Conditions.astro';
+import PricingTable from '../components/PricingTable.astro';
+import FAQ from '../components/FAQ.astro';
+import HerbalBand from '../components/HerbalBand.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { BOOKING_URL, PHONE, PHONE_TEL, EMAIL, clinics, homeConditions, homeFaqs } from '../data/site';
+
+const offers = [
+  { name: 'Acupuncture', icon: 'sparkle', text: 'Acupuncture is a traditional healing practice that involves inserting thin needles into specific points of the body. It’s believed to promote wellness and alleviate various health issues by restoring the body’s energy flow.', href: '/acupuncture/' },
+  { name: 'Herbal Medicine', icon: 'leaf', text: 'Herbal medicine relies on natural plants and herbs to treat and prevent ailments. It’s a holistic approach that harnesses the healing properties of botanicals to support overall health.', href: '/chinese-herbal-medicine/' },
+  { name: 'Cupping Therapy', icon: 'heart', text: 'Cupping therapy employs cups to create suction on the skin’s surface. This technique is used to relieve muscle tension, improve blood circulation, and alleviate pain.', href: '/cupping-therapy/' },
+  { name: 'Gua Sha Therapy', icon: 'wind', text: 'Gua Sha involves using a tool to scrape the skin gently, which can help release muscle tension and promote better circulation. It’s often used for pain relief and relaxation.', href: '/gua-sha-massage-therapy/' },
+  { name: 'Moxibustion', icon: 'sun', text: 'Moxibustion is a therapy that uses burning dried mugwort near certain acupoints. This gentle heat is thought to stimulate energy flow and alleviate various health concerns.', href: '/moxibustion-therapy/' },
+];
+
+const reasons = [
+  { name: 'Experienced Practitioners', icon: 'award', text: 'Our clinic is staffed by highly trained and experienced TCM practitioners who are dedicated to providing personalised care.' },
+  { name: 'Comprehensive Care', icon: 'shield', text: 'We offer a diverse range of TCM treatments, allowing us to address a wide variety of health concerns in a holistic and well-rounded manner.' },
+  { name: 'Patient-Centred Approach', icon: 'user', text: 'We prioritise your well-being. That’s why we take the time to understand your unique needs and create a customised treatment plan.' },
+  { name: 'Natural Healing', icon: 'leaf', text: 'TCM focuses on natural and non-invasive therapies. This provides an alternative or complement to Western medicine.' },
+  { name: 'Natural Healing', icon: 'sparkle', text: 'Chinese herbal medicine promotes balance, reduces inflammation, and enhances overall well-being with minimal side effects.' },
+  { name: 'Focus on Qi Energy', icon: 'wind', text: 'We specialise in restoring Qi energy, promoting mental clarity, better sleep, reduced stress, and strengthened immunity.' },
+  { name: 'Proven Effectiveness', icon: 'check', text: 'TCM has a long history of success in treating a range of health conditions and promoting overall wellness.' },
+];
+---
+<Base
+  title="Traditional Chinese Medicine Melbourne | TCM Treatment"
+  description="Aster Chinese Medicine offers acupuncture, Chinese herbal medicine, cupping, moxibustion and gua sha in South Yarra and Whittlesea, Melbourne. Book online or call 0458 186 888."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Welcome to Aster Chinese Medicine</span>
+        <h1>Traditional Chinese Medicine Clinic in <em>South Yarra</em>, Melbourne</h1>
+        <p class="tagline">Healing <span>·</span> Balancing <span>·</span> Recovering</p>
+        <p class="lede">Are you experiencing persistent pain, anxiety, tension, or exhaustion? We provide natural, holistic medicine using Traditional Chinese Medicine to help with overall health and well-being. Individuals looking for a more harmonious and balanced approach to their health now find comfort in our clinic.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener"><Icon name="calendar" size={18} /> Book online</a>
+          <a class="btn btn--ghost" href={PHONE_TEL}><Icon name="phone" size={18} /> Call {PHONE}</a>
+        </div>
+        <ul class="hero__chips">
+          <li><Icon name="award" size={17} /> AHPRA-registered practitioner</li>
+          <li><Icon name="check" size={17} /> Health fund rebates available</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <div class="hero__img hero__img--main"><Photo name="hero-tea" alt="A small bowl of herbal tea nestled among green leaves" width={900} loading="eager" sizes="(max-width: 860px) 100vw, 45vw" /></div>
+        <div class="hero__img hero__img--small"><Photo name="care" alt="A practitioner gently performing acupuncture on a patient’s hand" width={500} loading="eager" /></div>
+        <AsterMark size={120} class="hero__mark" color="var(--clay)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="wrap intro">
+      <div class="reveal">
+        <span class="eyebrow">Our approach</span>
+        <h2>Restoring balance by aligning our bodies with nature</h2>
+      </div>
+      <div class="reveal">
+        <p>Traditional Chinese Medicine (TCM) has long been appreciated for its comprehensive approach to addressing the root causes of ailments rather than just the symptoms. Aster Chinese Medicine offers comprehensive TCM treatment in South Yarra. We have dependable practitioners that can help you feel better. Our clinic believes that by aligning our bodies with nature, we can restore balance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS TCM -->
+  <section class="section section--mist">
+    <div class="wrap split">
+      <div class="split__img reveal"><Photo name="herb-jars" alt="Glass jars of dried herbs on a wooden shelf" width={800} /></div>
+      <div class="reveal">
+        <span class="eyebrow">Discover TCM</span>
+        <h2>What is Traditional Chinese Medicine?</h2>
+        <p>Traditional Chinese Medicine (TCM) is a comprehensive system of healthcare that has evolved over thousands of years. TCM seeks to restore harmony within the body by recognising the interconnectedness of the physical, emotional, and spiritual aspects of health. It encompasses a range of practices, including acupuncture, herbal medicine, dietary therapy, and more, all designed to promote balance and well-being.</p>
+        <a class="btn btn--ghost" href="/about-us/">Learn More <Icon name="arrow" size={17} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS WE OFFER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we offer</span>
+        <h2>TCM Treatment and Therapies We Offer</h2>
+        <p>Our Traditional Chinese Medicine Clinic in South Yarra, Melbourne, is dedicated to providing a wide range of TCM treatments and therapies. We work to address a variety of health concerns. Here is a list of the treatments and therapies we offer:</p>
+      </div>
+      <div class="offers">
+        {offers.map((o) => (
+          <a class="offer reveal" href={o.href}>
+            <span class="offer__ico"><Icon name={o.icon} size={24} /></span>
+            <h3>{o.name}</h3>
+            <p>{o.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section section--paper leaf-bg">
+    <div class="wrap why">
+      <div class="why__intro reveal">
+        <span class="eyebrow">Why Aster</span>
+        <h2>Why Choose Our Traditional Chinese Medicine Clinic?</h2>
+        <p>Many clients in South Yarra have put their trust in us because of our years of experience in acupuncture and Chinese herbal treatment. The most effective approach is unique to each individual and begins with learning what you need and what works for you. Aster Chinese Medicine has a lot to offer, including:</p>
+        <div class="why__img"><Photo name="stones" alt="Smooth stones stacked on a calm shoreline" width={700} /></div>
+      </div>
+      <ul class="why__list">
+        {reasons.map((r) => (
+          <li class="reveal">
+            <span class="why__ico"><Icon name={r.icon} size={22} /></span>
+            <div><h3>{r.name}:</h3><p>{r.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="wrap">
+      <div class="reach reveal">
+        <p>For more information or to find out which option might work best for you, don’t hesitate to reach out. Call us on <a href={PHONE_TEL}>{PHONE}</a>, to discuss your needs and work out the best way forward so you can see if we are the right fit for you. You can also email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> for more details about our services.</p>
+        <a class="btn btn--primary" href="/about-us/">Learn More <Icon name="arrow" size={17} /></a>
+      </div>
+    </div>
+  </section>
+
+  <HerbalBand />
+
+  <!-- CONDITIONS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How we can help</span>
+        <h2>Conditions We Treat</h2>
+      </div>
+      <Conditions groups={homeConditions} />
+      <p class="center more-link"><a href="/treatment/">See all treatments <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <!-- THERAPIES -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Gentle, time-honoured care</span>
+        <h2>Our Therapies</h2>
+      </div>
+      <TherapyCards />
+    </div>
+  </section>
+
+  <PricingTable />
+
+  <FAQ items={homeFaqs} title="FAQs" eyebrow="Questions" />
+
+  <!-- LOCATIONS -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Visit us</span>
+        <h2>Two welcoming clinics</h2>
+      </div>
+      <div class="grid grid--2">
+        {clinics.map((c) => (
+          <div class="loc card reveal">
+            <h3>{c.name}</h3>
+            <p class="loc__blurb">{c.blurb}</p>
+            <ul>
+              <li><Icon name="pin" size={18} /><a href={c.map} target="_blank" rel="noopener">{c.address}</a></li>
+              <li><Icon name="phone" size={18} /><a href={c.tel}>{c.phone}</a></li>
+              <li><Icon name="clock" size={18} /><span>{c.hours.map(([d, h]) => <span class="block"><strong>{d}:</strong> {h}</span>)}<em>Working Hours By Appointment Only</em></span></li>
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--cream) 0%, var(--mist) 100%); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6rem); }
+  .hero::before { content: ''; position: absolute; width: 700px; height: 700px; right: -200px; top: -300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(143,165,138,.25), transparent); }
+  .hero__inner { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 em { font-style: italic; color: var(--sage-700); }
+  .tagline { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--clay-700); margin: -.2rem 0 1rem; }
+  .tagline span { color: var(--sage); padding-inline: .3rem; }
+  .hero .lede { margin-bottom: 1.7rem; }
+  .hero__chips { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; list-style: none; padding: 0; margin: 1.6rem 0 0; font-size: .92rem; color: var(--ink-soft); }
+  .hero__chips li { display: inline-flex; align-items: center; gap: .4rem; }
+  .hero__chips :global(svg) { color: var(--sage-700); }
+  .hero__art { position: relative; aspect-ratio: 1 / 1.02; }
+  .hero__img { position: absolute; overflow: hidden; box-shadow: var(--shadow); }
+  .hero__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__img--main { inset: 0 0 8% 12%; border-radius: 260px 260px 40px 40px; }
+  .hero__img--small { width: 42%; aspect-ratio: 1; left: 0; bottom: 0; border-radius: 50%; border: 8px solid var(--cream); }
+  .hero__art :global(.hero__mark) { position: absolute; right: -24px; top: 6%; opacity: .9; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .intro p { font-size: 1.15rem; color: var(--ink-soft); }
+
+  /* Split */
+  .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .split__img { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 5 / 4; box-shadow: var(--shadow); }
+  .split__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Offers */
+  .offers { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .offer { display: block; padding: 1.7rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .offer:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--sage-200); color: inherit; }
+  .offer__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--mist); color: var(--sage-700); margin-bottom: 1rem; }
+  .offer h3 { font-size: 1.3rem; margin-bottom: .45rem; }
+  .offer p { margin: 0; font-size: .97rem; color: var(--ink-soft); }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .why__intro { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .why__intro p { color: var(--ink-soft); }
+  .why__img { margin-top: 1.5rem; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 10; }
+  .why__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .why__list li { display: flex; gap: 1.1rem; padding: 1.3rem 1.4rem; background: var(--cream); border-radius: var(--radius); }
+  .why__ico { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--sage-700); color: #fff; }
+  .why__list h3 { font-size: 1.2rem; margin-bottom: .25rem; }
+  .why__list p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+  .reach { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; gap: 2rem; align-items: center; justify-content: space-between; padding: 1.8rem 2rem; border-radius: var(--radius); background: var(--clay-50); }
+  .reach p { margin: 0; max-width: 75ch; }
+  .reach .btn { flex: none; }
+
+  .more-link { margin-top: 2rem; }
+  .more-link a { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; }
+
+  /* Locations */
+  .loc { padding: 2rem; }
+  .loc h3 { font-size: 1.6rem; }
+  .loc__blurb { color: var(--ink-soft); }
+  .loc ul { list-style: none; padding: 0; margin: 0; }
+  .loc li { display: flex; gap: .7rem; margin-bottom: .7rem; }
+  .loc li :global(svg) { flex: none; margin-top: .35rem; color: var(--clay-700); }
+  .loc .block { display: block; }
+  .loc em { display: block; font-size: .9rem; color: var(--ink-soft); }
+
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 2.15rem; }
+    .tagline { font-size: 1.15rem; }
+    .hero .lede { font-size: 1.05rem; }
+  }
+  @media (max-width: 900px) {
+    .hero__inner, .intro, .split, .why { grid-template-columns: 1fr; }
+    .hero__art { max-width: 520px; width: 100%; margin-inline: auto; }
+    .why__intro { position: static; }
+    .reach { flex-direction: column; align-items: flex-start; }
+  }
+</style>

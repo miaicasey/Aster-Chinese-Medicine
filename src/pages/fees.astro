@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PricingTable from '../components/PricingTable.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Icon from '../components/Icon.astro';
+import { BOOKING_URL } from '../data/site';
+---
+<Base title="Acupuncture Fees & Pricing Melbourne | Aster Chinese Medicine" description="Transparent acupuncture and TCM consultation fees at Aster Chinese Medicine. Private health fund rebates available. Book your first visit today.">
+  <PageHero heading="Fees" eyebrow="Transparent pricing" image="loose-tea" crumbs={[{ label: 'Fees' }]} lede="Simple, transparent pricing for every consultation and treatment.">
+    <ul class="notes">
+      <li><Icon name="check" size={18} /> We accept cash, Visa, Master Card, Debit Card</li>
+      <li><Icon name="check" size={18} /> Health fund rebate available</li>
+    </ul>
+  </PageHero>
+  <PricingTable extraNotes={['*We accept cash, Visa, Master Card, Debit Card', 'Health fund rebate available']} />
+  <CTABanner title="Ready to Take the First Step?" text="We’re accepting new patients. Book your initial consultation online or call us directly. We’d love to help you on your health journey.">
+    <ul class="perks">
+      <li><Icon name="check" size={17} /> Private health fund rebates available</li>
+      <li><Icon name="check" size={17} /> Personalised treatment plan included</li>
+      <li><Icon name="check" size={17} /> Online booking 24/7</li>
+    </ul>
+  </CTABanner>
+  <p class="center book-line"><a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">Book a Consultation Online</a></p>
+</Base>
+<style>
+  .notes, .perks { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .45rem; }
+  .notes li, .perks li { display: flex; align-items: center; gap: .5rem; }
+  .notes :global(svg) { color: var(--sage-700); }
+  .perks { margin-top: 1.2rem; color: #fff; }
+  .book-line { margin: -1rem 0 4rem; }
+</style>

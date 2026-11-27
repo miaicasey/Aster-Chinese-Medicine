@@ -1,0 +1,40 @@
+---
+/**
+ * Contact form. Markup is Netlify Forms-compatible (data-netlify). If hosting elsewhere,
+ * point `action` at a form service (e.g. Formspree) — there is no backend in this repo.
+ */
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const id = compact ? 'f' : 'c';
+---
+<form class:list={['contact-form', { compact }]} name="contact" method="POST" data-netlify="true" netlify-honeypot="company" action="/contact-us/?sent=1">
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="row">
+    <label for={`${id}-name`}><span>Name</span><input id={`${id}-name`} name="name" autocomplete="name" required /></label>
+    <label for={`${id}-email`}><span>Email</span><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></label>
+  </div>
+  {!compact && (
+    <label for={`${id}-phone`}><span>Phone</span><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" /></label>
+  )}
+  <label for={`${id}-msg`}><span>Message</span><textarea id={`${id}-msg`} name="message" rows={compact ? 3 : 5} required></textarea></label>
+  <button class="btn btn--clay" type="submit">Submit</button>
+</form>
+
+<style>
+  .contact-form { display: grid; gap: .85rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+  label { display: grid; gap: .3rem; font-size: .88rem; font-weight: 700; color: var(--sage-900); }
+  input, textarea {
+    width: 100%; font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink);
+    padding: .75rem 1rem; border-radius: 14px; border: 1.5px solid var(--line); background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 4px rgba(143,165,138,.25); }
+  textarea { resize: vertical; }
+  .hp { position: absolute; left: -9999px; }
+  button { justify-self: start; }
+  .compact label { color: #dfe7dc; }
+  .compact input, .compact textarea { background: rgba(255,255,255,.95); border-color: transparent; padding: .6rem .9rem; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+</style>
