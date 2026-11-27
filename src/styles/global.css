@@ -129,7 +129,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 .prose strong { color: var(--sage-900); font-weight: 700; }
 .prose a { font-weight: 600; }
 .prose a strong { color: inherit; }
-.prose blockquote { margin: 1.5em 0; padding: 1rem 1.4rem; border-left: 3px solid var(--clay); background: var(--clay-50); border-radius: 0 var(--radius) var(--radius) 0; }
+.prose blockquote { margin: 1.5em 0; padding: 1.1rem 1.5rem; background: var(--clay-50); border: 1px solid #efd9cb; border-radius: var(--radius); font-style: italic; }
 .prose table { width: 100%; border-collapse: collapse; margin-bottom: 1.5em; font-size: 0.98rem; }
 .prose th, .prose td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .prose th { background: var(--mist); font-weight: 700; }
