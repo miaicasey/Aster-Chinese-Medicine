@@ -124,7 +124,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 
 /* Quiet text link with a drawn underline */
 .text-link {
-  display: inline; font-weight: 600; color: var(--wood-900); text-decoration: none;
+  display: inline-block; font-weight: 600; color: var(--wood-900); text-decoration: none; padding-top: .6rem;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   padding-bottom: 2px; transition: background-size .35s var(--ease), color .2s var(--ease);
 }
