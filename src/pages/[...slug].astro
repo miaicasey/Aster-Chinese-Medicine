@@ -24,7 +24,6 @@ const image = pageImages[slug] ?? kindImages[d.kind];
 const isPost = d.kind === 'post';
 const isZh = slug === '中文';
 
-const kindLabel: Record<string, string> = { therapy: 'Our Therapies', treatment: 'Treatments', area: 'Areas We Serve', post: 'Blog', page: '' };
 const crumbs = isPost ? [{ label: 'Blog', href: '/blog/' }, { label: d.heading }] : [{ label: d.heading }];
 
 const posts = isPost
@@ -35,8 +34,8 @@ const posts = isPost
 const fmt = (dt?: Date) => dt?.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base title={d.title} description={d.description} lang={isZh ? 'zh-Hans' : 'en-AU'}>
-  <PageHero heading={d.heading} eyebrow={isZh ? '岐正堂中医诊所' : kindLabel[d.kind] || undefined} image={image} crumbs={crumbs}>
-    {isPost && d.date && <p class="meta"><Icon name="calendar" size={16} /> {fmt(d.date)} · Aster Chinese Medicine</p>}
+  <PageHero heading={d.heading} image={image} crumbs={crumbs}>
+    {isPost && d.date && <p class="meta"><Icon name="calendar" size={16} /> {fmt(d.date)}</p>}
     {!isPost && (
       <div class="btn-row">
         <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener"><Icon name="calendar" size={18} /> {isZh ? '在线预约 Book online' : 'Book online'}</a>
@@ -83,7 +82,7 @@ const fmt = (dt?: Date) => dt?.toLocaleDateString('en-AU', { day: 'numeric', mon
   {isPost && posts.length > 0 && (
     <section class="section section--mist">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">Keep reading</span><h2>More from our blog</h2></div>
+        <div class="section-head"><h2>More from our blog</h2></div>
         <div class="grid grid--3">
           {posts.map((p) => (
             <a class="post-card card" href={`/${p.id}/`}>
@@ -101,7 +100,7 @@ const fmt = (dt?: Date) => dt?.toLocaleDateString('en-AU', { day: 'numeric', mon
   {d.kind === 'therapy' && (
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">Explore</span><h2>Other therapies we offer</h2></div>
+        <div class="section-head"><h2>Other therapies we offer</h2></div>
         <TherapyCards exclude={slug} />
       </div>
     </section>
@@ -117,19 +116,20 @@ const fmt = (dt?: Date) => dt?.toLocaleDateString('en-AU', { day: 'numeric', mon
   .layout--post { grid-template-columns: minmax(0, 1fr) 300px; }
   .sidebar { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: 1.2rem; }
   .side-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
-  .side-card.book { background: var(--sage-700); color: #e8efe6; border: 0; }
-  .side-card.book h3 { color: #fff; margin-bottom: .4rem; }
+  .side-card.book { background: var(--wood-900); color: var(--on-dark-soft); border: 0; }
+  .side-card.book h3 { color: var(--on-dark); margin-bottom: .4rem; }
   .side-card.book p { font-size: .95rem; }
-  .side-card.book a:not(.btn) { color: #fff; }
+  .side-card.book a:not(.btn) { color: var(--on-dark); }
   .side-card ul { list-style: none; margin: 1.2rem 0 0; padding: 0; font-size: .92rem; }
   .side-card.book li { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .65rem; line-height: 1.5; }
-  .side-card.book li :global(svg) { flex: none; margin-top: .2rem; color: var(--sage-200); }
-  .side-card h4 { font-family: var(--font-body); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--clay-700); margin-bottom: .2rem; }
+  .side-card.book li :global(svg) { flex: none; margin-top: .2rem; color: var(--wood-200); }
+  .side-card h4 { font-size: 1.2rem; margin-bottom: .2rem; }
   .side-links { margin-top: .6rem !important; }
-  .side-links a { display: block; padding: .5rem .7rem; margin-inline: -.7rem; border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 600; }
-  .side-links a:hover, .side-links a[aria-current] { background: var(--mist); color: var(--sage-700); }
-  .post-card { text-decoration: none; color: inherit; overflow: hidden; transition: transform .3s, box-shadow .3s; }
-  .post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); color: inherit; }
+  .side-links a { display: block; padding: .5rem .7rem; margin-inline: -.7rem; border-radius: var(--radius-sm); text-decoration: none; color: var(--ink); font-weight: 500; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .side-links a:hover, .side-links a[aria-current] { background: var(--wood-50); color: var(--wood-900); }
+  .side-links a[aria-current] { font-weight: 600; }
+  .post-card { text-decoration: none; color: inherit; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .post-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: inherit; }
   .pc-img { aspect-ratio: 16/10; overflow: hidden; }
   .pc-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .pc-body { padding: 1.2rem 1.3rem 1.4rem; }

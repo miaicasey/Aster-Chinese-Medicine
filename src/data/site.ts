@@ -33,7 +33,7 @@ export const clinics = [
 
 export const therapies = [
   { slug: 'acupuncture', name: 'Acupuncture', image: 'acupuncture', excerpt: 'Acupuncture is believed to have originated 2000 years ago in China,…' },
-  { slug: 'chinese-herbal-medicine', name: 'Chinese Herbal Medicine', image: 'herbal', excerpt: 'Chinese Herbal Medicine is the oldest system of medicine in China…' },
+  { slug: 'chinese-herbal-medicine', name: 'Chinese Herbal Medicine', image: 'herbal-sachet', excerpt: 'Chinese Herbal Medicine is the oldest system of medicine in China…' },
   { slug: 'cupping-therapy', name: 'Cupping', image: 'cupping', excerpt: 'This involves using suction cups on skin to increase blood circulation…' },
   { slug: 'moxibustion-therapy', name: 'Moxibustion', image: 'moxibustion', excerpt: 'Moxibustion is a form of heat therapy involving the burning of “moxa”…' },
   { slug: 'gua-sha-massage-therapy', name: 'Gua Sha Massage Therapy', image: 'gua-sha', excerpt: 'Gua Sha involves scrubbing the skin with a scrubbing board…' },
@@ -75,7 +75,8 @@ export const areas = [
 export const pricing = [
   {
     title: 'Consultation',
-    image: 'care',
+    image: 'acupoint-model',
+    focus: '30% 45%',
     items: [
       ['Initial Acupuncture Consultation', '60 mins', '$160'],
       ['Initial Herbal Consultation (not incl. Herbs)', '45 mins', '$100'],
@@ -85,7 +86,8 @@ export const pricing = [
   },
   {
     title: 'Treatment',
-    image: 'massage',
+    image: 'herb-shop',
+    focus: '50% 62%',
     items: [
       ['Standard Acupuncture Consultation', '45 mins', '$125'],
       ['Standard Acupuncture Consultation + Cupping', '60 mins', '$155'],
@@ -96,7 +98,7 @@ export const pricing = [
   },
   {
     title: 'Herbs',
-    image: 'herb-jars',
+    image: 'herb-market',
     items: [
       ['Herbal medicine powder per day', '', '$10–15'],
       ['Herbal medicine Pills', '', '$25–45'],
@@ -131,7 +133,7 @@ export const homeFaqs = [
 /** Hero photo per page slug; falls back by kind. */
 export const pageImages: Record<string, string> = {
   acupuncture: 'acupuncture',
-  'chinese-herbal-medicine': 'herbal',
+  'chinese-herbal-medicine': 'herbal-sachet',
   'cupping-therapy': 'cupping',
   'moxibustion-therapy': 'moxibustion',
   'gua-sha-massage-therapy': 'gua-sha',

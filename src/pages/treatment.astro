@@ -5,19 +5,18 @@ import Conditions from '../components/Conditions.astro';
 import HerbalBand from '../components/HerbalBand.astro';
 import PricingTable from '../components/PricingTable.astro';
 import CTABanner from '../components/CTABanner.astro';
-import Icon from '../components/Icon.astro';
 import { treatmentConditions, treatments } from '../data/site';
 const specialised = treatments.filter((t) => !['treatment', 'fees'].includes(t.slug));
 ---
 <Base title="Types of Treatment | Aster Chinese Medicine" description="Aster Chinese Medicine offers a variety of treatments like respiratory, women's health, pain management, digestive disorders, emotional issues, and more.">
-  <PageHero heading="Treatment" eyebrow="Conditions we treat" image="massage" crumbs={[{ label: 'Treatment' }]} lede="Gentle, personalised Traditional Chinese Medicine care for a wide range of health concerns." />
+  <PageHero heading="Treatment" image="massage" crumbs={[{ label: 'Treatment' }]} lede="Gentle, personalised Traditional Chinese Medicine care for a wide range of health concerns." />
   <section class="section">
     <div class="wrap">
       <Conditions groups={treatmentConditions} />
       <div class="special">
         <h2>Specialised treatment programs</h2>
         <div class="links">
-          {specialised.map((t) => <a href={`/${t.slug}/`}>{t.name} <Icon name="arrow" size={16} /></a>)}
+          {specialised.map((t) => <a href={`/${t.slug}/`}>{t.name}</a>)}
         </div>
       </div>
     </div>
@@ -30,6 +29,6 @@ const specialised = treatments.filter((t) => !['treatment', 'fees'].includes(t.s
   .special { margin-top: clamp(2.5rem, 6vw, 4rem); text-align: center; }
   .special h2 { font-size: 1.6rem; }
   .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
-  .links a { display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1.2rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 700; text-decoration: none; }
-  .links a:hover { border-color: var(--sage); background: var(--mist); }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; padding: .7rem 1.2rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--wood-900); font-weight: 500; text-decoration: none; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+  .links a:hover { border-color: var(--wood-700); background: var(--wood-50); color: var(--wood-900); }
 </style>

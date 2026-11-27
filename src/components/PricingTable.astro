@@ -9,15 +9,13 @@ const { showHeading = true, extraNotes = [] } = Astro.props;
   <div class="wrap">
     {showHeading && (
       <div class="section-head reveal">
-        <span class="eyebrow">Fees</span>
-        <h2>Special Pricing</h2>
-        <p>Clear, simple pricing — so you can focus on feeling better.</p>
+        <h2>Fees</h2>
       </div>
     )}
     <div class="grid grid--3">
       {pricing.map((group) => (
-        <article class="card price-card reveal">
-          <div class="price-img"><Photo name={group.image} alt="" width={600} /></div>
+        <article class="card price-card">
+          <div class="price-img" style={group.focus ? `--focus: ${group.focus}` : undefined}><Photo name={group.image} alt="" width={700} /></div>
           <div class="price-body">
             <h3>{group.title}</h3>
             <ul>
@@ -28,7 +26,7 @@ const { showHeading = true, extraNotes = [] } = Astro.props;
                 </li>
               ))}
             </ul>
-            <a class="btn btn--ghost" href={BOOKING_URL} target="_blank" rel="noopener"><Icon name="calendar" size={17} /> Book Now</a>
+            <a class="btn btn--ghost" href={BOOKING_URL} target="_blank" rel="noopener"><Icon name="calendar" size={17} /> Book now</a>
           </div>
         </article>
       ))}
@@ -42,14 +40,14 @@ const { showHeading = true, extraNotes = [] } = Astro.props;
 <style>
   .price-card { overflow: hidden; display: flex; flex-direction: column; }
   .price-img { aspect-ratio: 16 / 8; overflow: hidden; }
-  .price-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .price-body { padding: 1.5rem 1.5rem 1.7rem; display: flex; flex-direction: column; flex: 1; }
+  .price-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+  .price-body { padding: 1.75rem 1.75rem 2rem; display: flex; flex-direction: column; flex: 1; }
   .price-body ul { list-style: none; margin: 0 0 1.5rem; padding: 0; flex: 1; }
-  .price-body li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .75rem 0; border-bottom: 1px dashed var(--line); }
+  .price-body li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line-soft); }
   .price-body li:last-child { border-bottom: 0; }
-  .name { font-weight: 600; line-height: 1.4; }
+  .name { font-weight: 500; line-height: 1.4; }
   .name small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .88rem; margin-top: .15rem; }
-  .price { font-family: var(--font-display); font-size: 1.35rem; color: var(--clay-700); white-space: nowrap; }
+  .price { font-family: var(--font-display); font-size: 1.3rem; color: var(--wood-900); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
   .price-body .btn { align-self: flex-start; }
   .notes { text-align: center; margin-top: 2rem; font-size: .92rem; color: var(--ink-soft); }
   .notes p { margin: .2rem 0; }

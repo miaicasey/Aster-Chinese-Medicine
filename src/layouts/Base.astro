@@ -25,7 +25,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang={lang} class="no-js">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,14 +33,13 @@ const jsonLd = {
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#2f4535" />
+    <meta name="theme-color" content="#3a2416" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Aster Chinese Medicine" />
     <meta property="og:locale" content="en_AU" />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
@@ -56,24 +55,14 @@ const jsonLd = {
       <a href={BOOKING_URL} target="_blank" rel="noopener" class="book" aria-label="Book online"><Icon name="calendar" size={20} /><span>Book</span></a>
     </div>
 
-    <script>
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('is-visible'));
-      }
-    </script>
     <style>
       .quick-actions { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: none; gap: .5rem; }
       .quick-actions a {
         display: inline-flex; align-items: center; justify-content: center; gap: .4rem; height: 50px; min-width: 50px; padding: 0 1rem;
-        border-radius: 999px; background: var(--paper); color: var(--sage-900); box-shadow: var(--shadow); text-decoration: none; font-weight: 700;
+        border-radius: 999px; background: var(--paper); color: var(--wood-900); box-shadow: var(--shadow); text-decoration: none; font-weight: 600; transition: transform .2s var(--ease);
       }
-      .quick-actions a.book { background: var(--sage-700); color: #fff; }
+      .quick-actions a.book { background: var(--wood-700); color: var(--on-dark); }
+      .quick-actions a:active { transform: scale(.97); }
       @media (max-width: 720px) { .quick-actions { display: flex; } }
     </style>
   </body>
