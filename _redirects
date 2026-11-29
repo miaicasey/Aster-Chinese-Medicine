@@ -1,0 +1,5 @@
+# Legacy WordPress URLs -> new pages (Netlify format; adapt for other hosts)
+/acupuncture-clinic-kew/        /acupuncture-kew/          301
+/acupuncture-clinic-st-kilda/   /acupuncture-st-kilda/     301
+/acupuncture-clinic-malvern/    /acupuncture-malvern/      301
+/author/*                       /about-us/                 301
